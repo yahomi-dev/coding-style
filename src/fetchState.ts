@@ -4,8 +4,7 @@ import { match } from "ts-pattern";
  * データ取得の失敗(kind タグ付き discriminated union)
  */
 export type FetchError =
-	| { kind: "network" }
-	| { kind: "http"; statusCode: number };
+	{ kind: "network" } | { kind: "http"; statusCode: number };
 
 /**
  * データ取得の状態(boolean フラグを並べず discriminated union で排他にする)

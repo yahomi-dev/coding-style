@@ -34,7 +34,7 @@
 	"license": "ISC",
 	"devDependencies": {
 		"@ast-grep/cli": "^0.44.1",
-		"@biomejs/biome": "^2.6.9",
+		"@biomejs/biome": "^2.6.11",
 		"@types/node": "^26.6.11",
 		"lefthook": "^2.1.4",
 		"ts-pattern": "^5.9.0",

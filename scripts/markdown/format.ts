@@ -42,13 +42,7 @@ type HtmlOpen = {
 };
 
 type TokenRole =
-	| "open"
-	| "close"
-	| "period"
-	| "pipe"
-	| "openComment"
-	| "text"
-	| "atom";
+	"open" | "close" | "period" | "pipe" | "openComment" | "text" | "atom";
 
 // 強調の記号の文字 (* と _ と ~) ごとの、記号の連続の数
 type MarkerRuns = Readonly<Partial<Record<string, number>>>;
