@@ -99,6 +99,32 @@ brand 付与の `as` はスマートコンストラクタ内でのみ許可さ�
 `safeParse` の戻り値は `fromZod`(vendored schema.ts)で `Result` に変換する。  
 boolean を返す validate ではなく型を返す parse を書く。
 
+パースの失敗を、種類ごとのデータ (最小の長さ、未知のキーなど) を持つ `kind` 付きのエラーとして返すときは、`fromZodWith` (vendored schema.ts) に変換関数を指定する。  
+変換関数は zod の issue の `code` で分岐し、文言 (`message`) から種類を判定しない。  
+扱わない種類の issue を受ける `kind` を、エラーの型に用意する。  
+issue の `input` (`safeParse` に `reportInput` を指定したときに入る入力値) は、エラーにコピーしない。
+
+```ts
+type AccountIssue =
+    | { kind: "too_short"; path: readonly PropertyKey[]; minimum: number | bigint }
+    | { kind: "unknown_keys"; path: readonly PropertyKey[]; keys: readonly string[] }
+    | { kind: "other"; path: readonly PropertyKey[]; message: string };
+
+const toAccountIssue = (issue: z.core.$ZodIssue): AccountIssue => {
+    return match(issue)
+        .returnType<AccountIssue>()
+        .with({ code: "too_small" }, ({ path, minimum }) => ({ kind: "too_short", path, minimum }))
+        .with({ code: "unrecognized_keys" }, ({ path, keys }) => ({ kind: "unknown_keys", path, keys }))
+        .otherwise(({ path, message }) => ({ kind: "other", path, message }));
+};
+
+const toAccountError = (issues: readonly z.core.$ZodIssue[]): AccountError => {
+    return { kind: "invalid_account", issues: issues.map(toAccountIssue) };
+};
+
+const result = fromZodWith(accountSchema.safeParse(input), toAccountError);
+```
+
 ### Total Function を志向する
 
 入力の一部で例外を投げたり黙って undefined を返したりする部分関数を避け、失敗の可能性は戻り値の型で表すか、入力型を絞って失敗を排除する(例: `NonEmptyArray<T> = readonly [T, ...T[]]`)。  
