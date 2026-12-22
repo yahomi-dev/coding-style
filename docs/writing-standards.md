@@ -66,8 +66,8 @@ AI は要約だけを読むので、要約に無い内容は AI に届かない�
 
 文書とコメントの言い回しを検査する。  
 ルールは `scripts/wording/rules.ts` の配列で、追加は要素の追加だけで完結する。  
-対象は、git 管理下のファイルのうち、`scripts/wording/scan.ts` の `TARGET_PATTERN` の拡張子に一致するもの (Markdown、Mermaid、TypeScript、JavaScript、CSS、JSON、YAML、シェル、justfile) で、コードのコメントと文字列も含む。  
-HTML と、拡張子の無い設定ファイルは対象にしない。  
+対象は、git 管理下のファイルのうち、`scripts/wording/scan.ts` の `TARGET_PATTERN` の拡張子に一致するもの (Markdown、Mermaid、HTML、TypeScript、JavaScript、CSS、JSON、YAML、シェル、justfile) で、コードのコメントと文字列も含む。  
+拡張子の無い設定ファイルは対象にしない。  
 検証コマンド (`just verify`) と、コミットの前の検査で実行する。
 
 | ルール ID | 内容 | 根拠 |

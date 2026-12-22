@@ -69,7 +69,7 @@ suppression の書き方: 違反行の**前行**に `// biome-ignore lint/<グ�
 | no-else-if                 | else if 禁止(早期 return)                | -                                             |
 | no-ternary-statement       | 三項演算子を文として使うこと禁止           | -                                             |
 | no-short-circuit-statement | `&&` / `\|\|` を文として使うこと禁止       | -                                             |
-| no-array-mutation          | 破壊的メソッド禁止                         | 局所ミューテーション例外は suppression        |
+| no-array-mutation          | 破壊的メソッド禁止                         | `await` の直下の `fill` (Playwright の `locator.fill()` など) は除外、局所ミューテーション例外は suppression |
 | no-object-assign-mutation  | Object.assign の第一引数変更禁止           | -                                             |
 | no-member-mutation         | プロパティ代入 / delete 禁止               | アダプタ層は対象外、`/Ref$/` の `.current` 書き込み(= / += / ++)は除外、例外は suppression |
 | no-branching-in-callback   | インラインコールバック内の分岐禁止         | 名前付き関数に抽出                            |

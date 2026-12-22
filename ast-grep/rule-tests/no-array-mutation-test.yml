@@ -6,6 +6,8 @@ valid:
     const sorted = items.toSorted(byName);
   - |
     const reversed = items.toReversed();
+  - |
+    await page.getByLabel("名前").fill("値");
 invalid:
   - |
     items.push(item);
@@ -17,3 +19,7 @@ invalid:
     items.splice(1, 2);
   - |
     items.reverse();
+  - |
+    items.fill(0);
+  - |
+    await save(items.fill(0));

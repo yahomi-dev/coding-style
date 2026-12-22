@@ -16,7 +16,12 @@ rule:
     - pattern: $A.splice($$$)
     - pattern: $A.sort($$$)
     - pattern: $A.reverse($$$)
-    - pattern: $A.fill($$$)
+    # await の直下の fill は、Playwright の locator.fill() などの非同期の API で、配列の fill ではない
+    - all:
+        - pattern: $A.fill($$$)
+        - not:
+            inside:
+              kind: await_expression
     - pattern: $A.copyWithin($$$)
 ---
 id: no-array-mutation-tsx
@@ -32,5 +37,10 @@ rule:
     - pattern: $A.splice($$$)
     - pattern: $A.sort($$$)
     - pattern: $A.reverse($$$)
-    - pattern: $A.fill($$$)
+    # await の直下の fill は、Playwright の locator.fill() などの非同期の API で、配列の fill ではない
+    - all:
+        - pattern: $A.fill($$$)
+        - not:
+            inside:
+              kind: await_expression
     - pattern: $A.copyWithin($$$)

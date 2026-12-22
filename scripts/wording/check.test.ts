@@ -134,6 +134,7 @@ describe("isTarget", () => {
 		"README.md",
 		"justfile",
 		"docs/a.mmd",
+		"docs/a.html",
 		"src/a.ts",
 		"src/a.tsx",
 		"lefthook.yml",
@@ -148,7 +149,6 @@ describe("isTarget", () => {
 
 	test.each([
 		"docs/a.svg",
-		"docs/a.html",
 		"pnpm-lock.yaml",
 		"node_modules/x/a.ts",
 		"packages/x/dist/a.ts",

@@ -85,7 +85,7 @@ export const checkText = (
 };
 
 const TARGET_PATTERN =
-	/(?:\.(?:md|mmd|ts|tsx|mts|cts|js|mjs|cjs|css|json|yaml|yml|sh)|(?:^|\/)justfile)$/;
+	/(?:\.(?:md|mmd|html|ts|tsx|mts|cts|js|mjs|cjs|css|json|yaml|yml|sh)|(?:^|\/)justfile)$/;
 
 // 検査しないパス。
 // 生成物や外部からコピーしたファイルがあるプロジェクトは、ここに追加する
